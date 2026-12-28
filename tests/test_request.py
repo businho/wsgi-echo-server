@@ -1,9 +1,9 @@
 def test_request(client, mock_hostname):
-    response = client.get("/").json
+    response = client.get("/", headers={"User-Agent": "test-client"}).json
     assert response == {
         "environment": {
             "HTTP_HOST": "localhost",
-            "HTTP_USER_AGENT": "werkzeug/2.2.3",
+            "HTTP_USER_AGENT": "test-client",
             "PATH_INFO": "/",
             "QUERY_STRING": "",
             "RAW_URI": "/",
@@ -26,7 +26,7 @@ def test_request(client, mock_hostname):
             "cookies": {},
             "headers": {
                 "host": "localhost",
-                "user-agent": "werkzeug/2.2.3",
+                "user-agent": "test-client",
             },
             "query": {},
         },

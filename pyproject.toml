@@ -14,12 +14,15 @@ python = "^3.10"
 requests = "^2.28.2"
 flask = "^2.2.3"
 
-[tool.poetry.group.dev.dependencies]
-pytest = "^7.2.1"
-pytest-black = "^0.3.12"
-pytest-cov = "^4.0.0"
-pytest-mock = "^3.10.0"
-pytest-ruff = "^0.0.3"
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=7",
+    "pytest-mock>=3.15",
+    "pytest-ruff>=0.6",
+    # Pinned, because a new release of ruff can bring new rules.
+    "ruff==0.17.8",
+]
 
 [build-system]
 requires = ["poetry-core>=1.0.0", "poetry-dynamic-versioning"]
@@ -29,7 +32,7 @@ build-backend = "poetry_dynamic_versioning.backend"
 enable = true
 
 [tool.pytest.ini_options]
-addopts = "--capture=no --cov --cov-report term --cov-report xml --ruff --black"
+addopts = "--capture=no --cov --cov-report term --cov-report xml --ruff --ruff-format"
 filterwarnings = [
     "ignore::PendingDeprecationWarning",
     "ignore::DeprecationWarning"
@@ -45,3 +48,7 @@ skip_covered = true
 
 [tool.ruff]
 line-length = 88
+
+[tool.ruff.lint]
+# Explicit, because the default rules change between releases of ruff.
+select = ["E", "F", "W", "I"]
